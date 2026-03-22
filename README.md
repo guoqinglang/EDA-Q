@@ -1,94 +1,177 @@
-# EDA-Q v2.0.0
+# QEDA
 
-[![](https://img.shields.io/badge/homepage-EDA_Q-orange)](https://github.com/Q-transmon-xmon/EDA-Q)
+QEDA is a desktop quantum-chip EDA platform focused on superconducting qubit layout design, GDS generation, sample library management, and engineering-grade layout comparison workflows.
 
-EDA-Q is an advanced automated design tool for quantum chips (Simultaneous support for both superconducting and ion trap chip design is provided. For details on the ion trap chip design method, please refer to the README of ion_trap_chip), aimed at providing comprehensive support for the full design process of quantum chips in the quantum computing field. It integrates core features such as quantum chip topology design, equivalent circuit computation, GDS layout and routing, and simulation, helping researchers and engineers efficiently design and optimize  qubit chips.
+The current repository contains both the historical EDA-Q codebase and the newer `qeda/` application track, which introduces:
 
-## Directory
+- a PySide6 desktop UI
+- a local FastAPI sidecar
+- external design import from Qiskit Metal style JSON/layout scripts
+- hierarchical GDS/OASIS export with process-layer mapping
+- sample design library integration
+- read-only GDS browsing and side-by-side layout comparison
 
-- [EDA-Q v2.0.0](#eda-q-v200)
-  - [Directory](#directory)
-  - [Background](#background)
-- [Installation](#installation)
-  - [installation method](#installation-method)
-  - [installation procedure:](#installation-procedure)
-  - [Ai Assistant](#ai-assistant)
-  - [Key Project Leaders](#key-project-leaders)
-  - [Contribution Guide](#contribution-guide)
-    - [Contributors](#contributors)
+## Highlights
 
-## Background
+- Desktop application entry: `python -m qeda`
+- Local sidecar API: `http://127.0.0.1:18800/docs`
+- Built-in sample library panel for browsing local design assets
+- External design import for `json + layout_*.py`
+- Layered geometry templates for transmon, tee, coupler, launchpad, and connector
+- Hierarchical GDS export with reusable component cells
+- GDS viewer with layer toggles
+- GDS compare workflow with diff summary, report export, and screenshot export
 
+## Repository Structure
 
-With the rapid development of quantum computing technology, the design and optimization of quantum chips have become critical aspects of quantum hardware research. Among various approaches,  qubit technology has emerged as a leading solution for realizing quantum computation due to its high fidelity and scalability. However, the design process for  quantum chips is highly complex and challenging, as it involves numerous physical constraints, engineering limitations, and precise layout optimizations. These factors make traditional design methods inadequate to meet the demands of modern quantum chip development.
+- `qeda/`
+  - Current QEDA desktop platform source code
+- `docs/`
+  - Design and supporting documentation
+- `scripts/`
+  - Utility scripts such as document generation
+- `aetherq/`
+  - AetherQ related server/client/tooling modules
+- `library/`, `components/`, `routing/`, `simulation/`
+  - Historical or supporting design logic and component libraries
+- `0_demo/`
+  - Example notebooks and historical demos
 
+## Run QEDA
 
-Although some design tools for quantum chips have been developed, they generally suffer from limitations such as a lack of comprehensive support for all design stages and insufficient automation in the design process. These tools fail to fully meet the demands of  quantum chip design, particularly in the context of large-scale quantum chips, where efficient and scalable solutions remain unavailable.
+### Environment
 
+Recommended Python version: `3.11`
 
-To address this, we have developed EDA-Q, an integrated platform that enables full-process automation for quantum chip design. By incorporating a range of core functionalities, EDA-Q facilitates the entire workflow, from topology design to simulation and verification, significantly improving design efficiency. Its objective is to provide a robust foundational design platform to support the engineering implementation of quantum computing hardware, thereby accelerating technological breakthroughs and the industrialization of quantum computing.
+Install dependencies:
 
-# Installation
+```bash
+pip install -e .
+```
 
-We provide an installment-free version in **Releases** that allows you to run the UI launcher without environment configuration. If you need to use code for your quantum chip design, please refer to the installation documentation below.
+Or use the provided environment file:
 
-## installation method
+```bash
+conda env create -f environment.yml
+conda activate qeda_env
+```
 
-To simplify the installation process of the **EDA-Q** tool, we provide a pre-configured `environment.yml` file, which includes all the necessary dependencies and environment settings. Using this file, you can quickly create a Python environment that matches our development setup, ensuring the tool functions seamlessly.
+### Launch
 
-## installation procedure:
+```bash
+python -m qeda
+```
 
-1. **Install Anaconda or Miniconda**  
-   Make sure that Anaconda or Miniconda is installed on your system, as they are the best tools for managing Python environments and dependencies. If not installed, please visit the [Anaconda official website](https://www.anaconda.com/products/distribution) or the [Miniconda official website](https://docs.conda.io/en/latest/miniconda.html) to download and install.
+On Windows you can also use:
 
-2. **Clone project warehouse**  
-   Use Git to clone **EDA-Q** s project repository locally:
-   ```bash+
-   git clone https://github.com/Tianyan-QEDA/EDA-Q.git
-   cd <EDA-Q Project directory>
-   ```
+```bat
+run_qeda.bat
+```
 
-3. **Create a Conda environment**  
-   Create a new Conda environment from the environment.yml file by running the following command in the project directory:
-   ```bash
-   conda env create -f environment.yml
-   ```
+## Core Capabilities
 
-4. **Activation environment**  
-   After creating the environment, use the following command to activate the newly created Conda environment:
-   ```bash
-   conda activate qeda_env
-   ```
+### 1. Desktop Design Workspace
 
-5. **Verification environment**  
-   After activating the environment, you can verify that the installation was successful by running the following command:
-   ```bash
-   python -c "import api"
-   ```
-## Ai Assistant
-![alt text](5c826bac4e7c035f2426835532274910.png)
-## Key Project Leaders
+- Multi-panel desktop UI
+- Welcome page and tabbed design work area
+- Design canvas with drag/drop components
+- Code editor linkage and synchronization hooks
 
-[@Tiancaizhi](Tiancaizhi.github.io)
-[@XiaohanEating](XiaohanEating.github.io)
-[@BeautyGao](BeautyGao.github.io)
-[@aknbg1thub](aknbg1thub.github.io)
-[@ccccl-p](ccccl-p.github.io)
-[@Celester7](Celester7.github.io)
-[@Yuanbenzheng](Yuanbenzheng.github.io)
+### 2. Sample Design Library
 
-## Contribution Guide
+- Auto-scans a local sample root directory
+- Supports `json`, `gds`, `oas`, `py`, and `ipynb`
+- Right-click actions:
+  - import/open
+  - view GDS summary
+  - open read-only GDS viewer
+  - compare against current design export
+  - open containing folder
 
-[![](https://img.shields.io/badge/Request-Pull%20Request-orange)](https://github.com/Q-transmon-xmon/EDA-Q/pulls)
+### 3. External Design Import
 
-Submit a PR (https://github.com/Q-transmon-xmon/EDA-Q/pulls) request, and I will review it.
+QEDA can import Qiskit Metal style project assets by combining:
 
-### Contributors
+- external `output/*.json`
+- companion `layout_*.py`
 
-Thanks to all the contributors.
+The importer reconstructs:
 
-[@Institute of Physics, Chinese Academy of Sciences]() <br>
-[@CIQTEK Co.,Ltd]() <br>
-[@Shenzhen International Quantum Institute]() <br>
-[@Zhejiang University]() <br>
-[@National Supercomputing Center in Zhengzhou]() <br>
+- component instances
+- routing segments
+- route classes such as meander/pathfinder/straight
+- chip size estimates
+- layout semantic metadata
+
+### 4. Geometry Kernel and Export
+
+Implemented geometry/template support includes:
+
+- transmon
+- coupled line tee
+- tunable coupler
+- launchpad
+- connector
+- open-to-ground
+
+Export features include:
+
+- hierarchical reusable component cells
+- process-layer mapping profiles
+- ground plane boolean subtraction
+- marker/text/fake-junction helper layers
+- GDSII and OASIS output
+
+### 5. GDS Browse and Compare
+
+Read-only GDS features:
+
+- zoom / pan
+- layer toggles
+- summary statistics
+
+Compare features:
+
+- side-by-side read-only viewers
+- synchronized zoom and pan
+- diff summary
+- layer difference highlighting
+- compare report export
+- compare screenshot export
+
+## Documentation
+
+- Documentation index: `docs/index.md`
+- Chinese overview: `README_zh.md`
+- Word design document: `docs/QEDA详细设计方案.docx`
+- Release notes: `docs/RELEASE_NOTES_v7.0.0-alpha.1.md`
+- AetherQ design document: `docs/AetherQ_AI中台_基于OpenClaw架构设计方案.md`
+
+## Current Status
+
+This repository is an actively evolving engineering codebase rather than a stabilized public SDK. It already supports:
+
+- sample-backed workflow validation against real chip assets
+- 2-qubit / 20-qubit design import and export validation
+- structure-level comparison against a real 105-qubit GDS baseline
+
+The next engineering focus is continued convergence toward larger-scale, production-style chip layout workflows.
+
+## Contributing
+
+If you plan to extend the current QEDA path, prioritize work inside:
+
+- `qeda/`
+- `docs/`
+- `scripts/`
+
+Recommended contributions:
+
+- geometry template expansion
+- process-layer refinement
+- layout diff tooling
+- large-scale performance optimization
+
+## License
+
+See `License` and `COPYRIGHT.md`.
