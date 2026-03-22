@@ -1,0 +1,351 @@
+/*
+ * Q-EDA Industrial Light Theme
+ *
+ * Professional EDA visual standard following Keysight ADS / Cadence Virtuoso /
+ * Ansys HFSS aesthetics. White/light-grey background, blue accent, amber warning.
+ */
+
+/* === Global === */
+QWidget {
+    background-color: #FFFFFF;
+    color: #1A1A2E;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 10pt;
+}
+
+QMainWindow {
+    background-color: #F5F6FA;
+}
+
+/* === Menu Bar === */
+QMenuBar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E0E0E0;
+    padding: 2px 0px;
+}
+
+QMenuBar::item {
+    padding: 6px 12px;
+    background: transparent;
+    border-radius: 4px;
+}
+
+QMenuBar::item:selected {
+    background-color: #E8F0FE;
+    color: #1967D2;
+}
+
+QMenu {
+    background-color: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    padding: 4px 0px;
+}
+
+QMenu::item {
+    padding: 8px 32px 8px 16px;
+}
+
+QMenu::item:selected {
+    background-color: #E8F0FE;
+    color: #1967D2;
+}
+
+QMenu::separator {
+    height: 1px;
+    background-color: #E0E0E0;
+    margin: 4px 8px;
+}
+
+/* === Tool Bar === */
+QToolBar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E0E0E0;
+    padding: 4px;
+    spacing: 4px;
+}
+
+QToolButton {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 6px;
+    min-width: 32px;
+    min-height: 32px;
+}
+
+QToolButton:hover {
+    background-color: #E8F0FE;
+    border-color: #BFDBFE;
+}
+
+QToolButton:pressed {
+    background-color: #D2E3FC;
+}
+
+QToolButton:checked {
+    background-color: #D2E3FC;
+    border-color: #1967D2;
+}
+
+/* === Tab Widget (MDI tabs) === */
+QTabWidget::pane {
+    border: 1px solid #E0E0E0;
+    background-color: #FFFFFF;
+}
+
+QTabBar::tab {
+    background-color: #F5F6FA;
+    border: 1px solid #E0E0E0;
+    border-bottom: none;
+    padding: 8px 16px;
+    margin-right: 2px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+QTabBar::tab:selected {
+    background-color: #FFFFFF;
+    border-bottom: 2px solid #1967D2;
+    font-weight: bold;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #E8F0FE;
+}
+
+/* === Dock Widget === */
+QDockWidget {
+    titlebar-close-icon: none;
+    titlebar-normal-icon: none;
+}
+
+QDockWidget::title {
+    background-color: #F5F6FA;
+    border: 1px solid #E0E0E0;
+    padding: 6px 8px;
+    font-weight: bold;
+    font-size: 9pt;
+    text-transform: uppercase;
+    color: #5F6368;
+}
+
+QDockWidget::close-button,
+QDockWidget::float-button {
+    background: transparent;
+    border: none;
+    padding: 2px;
+}
+
+/* === Tree View (Project Explorer, Component Library) === */
+QTreeView, QListView {
+    background-color: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 4px;
+    alternate-background-color: #FAFBFD;
+    outline: none;
+}
+
+QTreeView::item, QListView::item {
+    padding: 4px 8px;
+    border-radius: 2px;
+}
+
+QTreeView::item:selected, QListView::item:selected {
+    background-color: #E8F0FE;
+    color: #1967D2;
+}
+
+QTreeView::item:hover, QListView::item:hover {
+    background-color: #F0F4FF;
+}
+
+QHeaderView::section {
+    background-color: #F5F6FA;
+    border: none;
+    border-right: 1px solid #E0E0E0;
+    border-bottom: 1px solid #E0E0E0;
+    padding: 6px 8px;
+    font-weight: bold;
+    font-size: 9pt;
+    color: #5F6368;
+}
+
+/* === Input Widgets === */
+QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+    background-color: #FFFFFF;
+    border: 1px solid #D0D5DD;
+    border-radius: 4px;
+    padding: 6px 8px;
+    selection-background-color: #D2E3FC;
+}
+
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus {
+    border-color: #1967D2;
+    border-width: 2px;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+
+/* === Push Button === */
+QPushButton {
+    background-color: #FFFFFF;
+    border: 1px solid #D0D5DD;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-weight: 500;
+    min-width: 80px;
+}
+
+QPushButton:hover {
+    background-color: #F5F6FA;
+    border-color: #B0B8C4;
+}
+
+QPushButton:pressed {
+    background-color: #E8F0FE;
+}
+
+QPushButton[primary="true"] {
+    background-color: #1967D2;
+    color: #FFFFFF;
+    border: none;
+}
+
+QPushButton[primary="true"]:hover {
+    background-color: #1558B0;
+}
+
+QPushButton[primary="true"]:pressed {
+    background-color: #0D47A1;
+}
+
+/* === Status Bar === */
+QStatusBar {
+    background-color: #F5F6FA;
+    border-top: 1px solid #E0E0E0;
+    font-size: 9pt;
+    color: #5F6368;
+}
+
+QStatusBar::item {
+    border: none;
+}
+
+/* === Scroll Bars === */
+QScrollBar:vertical {
+    background-color: #F5F6FA;
+    width: 10px;
+    margin: 0;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #C4C9D4;
+    border-radius: 5px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #9AA0AE;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+QScrollBar:horizontal {
+    background-color: #F5F6FA;
+    height: 10px;
+    margin: 0;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #C4C9D4;
+    border-radius: 5px;
+    min-width: 30px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #9AA0AE;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0;
+}
+
+/* === Group Box === */
+QGroupBox {
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    margin-top: 12px;
+    padding-top: 16px;
+    font-weight: bold;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 4px;
+    color: #5F6368;
+}
+
+/* === Splitter === */
+QSplitter::handle {
+    background-color: #E0E0E0;
+}
+
+QSplitter::handle:horizontal {
+    width: 2px;
+}
+
+QSplitter::handle:vertical {
+    height: 2px;
+}
+
+/* === Progress Bar === */
+QProgressBar {
+    background-color: #E8E8E8;
+    border: none;
+    border-radius: 4px;
+    height: 6px;
+    text-align: center;
+}
+
+QProgressBar::chunk {
+    background-color: #1967D2;
+    border-radius: 4px;
+}
+
+/* === Tool Tip === */
+QToolTip {
+    background-color: #1A1A2E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 9pt;
+}
+
+/* === Custom Classes === */
+
+/* DRC violation highlight */
+QLabel[drc_error="true"] {
+    color: #D32F2F;
+    font-weight: bold;
+}
+
+QLabel[drc_warning="true"] {
+    color: #F57C00;
+    font-weight: bold;
+}
+
+/* Canvas coordinate display */
+QLabel[coord_display="true"] {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    color: #5F6368;
+    padding: 2px 8px;
+}

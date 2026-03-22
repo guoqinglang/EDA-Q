@@ -1,0 +1,20 @@
+# EDA-Q 集成模块依赖
+# ====================
+# 核心依赖 (已在 EDA-Q 中安装)
+addict>=2.4.0
+gdspy>=1.6.13
+networkx>=3.1
+numpy>=1.26.0
+
+# Qiskit Metal (可选)
+# 安装: pip install qiskit-metal
+# qiskit-metal>=0.1.0
+
+# KLayout Python API (可选)
+# 安装: pip install klayout
+# klayout>=0.28.0
+
+# KQCircuits (可选)
+# 安装: pip install kqcircuits
+# 或从源码: https://github.com/iqm-finland/KQCircuits
+# kqcircuits>=4.0.0
